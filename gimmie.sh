@@ -24,18 +24,21 @@ download () {
                fi
 }
 
+err () {
+              echo "$1"
+              exit 1
+}
+
 URL=$(sanitize $1)
 CONCURRENCY=$(sanitize $2)
 FILENAME=$3
 
 if [ -z ${URL} ]; then
-               echo "Please enter a URL"
-               exit 1
+               err "Please enter a URL"
 fi
 
 if [ -z ${CONCURRENCY} ]; then
-               echo "Please enter a concurrency value"
-               exit 1
+               err "Please enter a concurrency value"
 fi
 
 if [ -z ${FILENAME} ]; then
@@ -44,13 +47,12 @@ if [ -z ${FILENAME} ]; then
 fi
 
 if [ -z $(which curl) ]; then
-               echo "curl required - either not installed or not in path"
-               exit 1
+               err "curl required - either not installed or not in path"
 fi
 
 
 # Content-Length response from server determines the file size required
-filesize=$(sanitize $(curl -sI ${URL} | grep -i Content-Length | awk '{print $2}')) || echo "Failed to determinie size"
+filesize=$(sanitize $(curl -sI ${URL} | grep -i Content-Length | awk '{print $2}')) || err "Failed to determinie size"
 
 # Divide the file into multiple parts based on concurrency given
 # e.g. if a 1G file is found, and a concurrency of 10 is given
