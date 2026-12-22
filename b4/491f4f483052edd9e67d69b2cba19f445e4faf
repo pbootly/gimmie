@@ -1,0 +1,18 @@
+.github/workflows/test.yml
+  h_14fecac1c7bfa8 1-22
+README.md
+  h_14fecac1c7bfa8 2-3,65-70
+test.sh
+  h_14fecac1c7bfa8 1-251
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b4491f4f483052edd9e67d69b2cba19f445e4faf",
+  "prompts": {},
+  "humans": {
+    "h_14fecac1c7bfa8": {
+      "author": "Matthew Thomas <matthew.thomas@multiplayerwizards.io>"
+    }
+  }
+}
