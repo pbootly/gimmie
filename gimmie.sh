@@ -3,6 +3,18 @@
 # Concurrency tracking
 pids=()
 
+err() {
+    echo "$1"
+    exit 1
+}
+
+supports_ranges() {
+    local status
+    status=$(curl -sL -r 0-0 --max-filesize 1 \
+        -o /dev/null -w '%{http_code}' "$1")
+    [[ "$status" == "206" ]]
+}
+
 # Sanitize currently just removes any carrige returns that may be interpreted
 # by the http response
 sanitize() {
@@ -25,17 +37,14 @@ download() {
     fi
 }
 
-err() {
-    echo "$1"
-    exit 1
-}
-
 URL=$(sanitize "${1}")
 CONCURRENCY=$(sanitize "${2}")
 FILENAME="${3}"
 
 [ -z "${URL}" ] &&
     err "Please enter a URL"
+! supports_ranges "$URL" &&
+    err "Server does not support range requests or probe failed"
 
 [ -z "${CONCURRENCY}" ] &&
     err "Please enter a concurrency value"
