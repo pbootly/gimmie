@@ -1,4 +1,6 @@
 # gimmie (give me my files)
+[![Test](https://github.com/pbootly/gimmie/actions/workflows/test.yml/badge.svg)](https://github.com/pbootly/gimmie/actions/workflows/test.yml)
+
 Near OS native parallel http get requests using RFC 7233
 
 *NOTE - this is a very loosely tested set (currently only one) of scripts, and I suggest you test your own downloads for data integrity*
@@ -59,4 +61,10 @@ Confirm there hasn't been any dataloss (defeats objective if you have to downloa
 sha512sum *.dat
 c5041ae163cf0f65600acfe7f6a63f212101687d41a57a4e18ffd2a07a452cd8175b8f5a4868dd2330bfe5ae123f18216bdbc9e0f80d131e64b94913a7b40bb5  20_concurrent.dat
 c5041ae163cf0f65600acfe7f6a63f212101687d41a57a4e18ffd2a07a452cd8175b8f5a4868dd2330bfe5ae123f18216bdbc9e0f80d131e64b94913a7b40bb5  standard_curl.dat
+```
+
+## Testing
+Run the automated test script to download the URL from `README.md` with both standard `curl` and `./gimmie.sh`, display a testing status bar, and compare their MD5 checksums:
+```
+./test.sh
 ```
